@@ -1,0 +1,11 @@
+# Data Issues Log
+
+Source: MoRTH, Road Accidents in India 2023 (Table 5.1)
+
+| # | Issue | Where | Decision |
+|---|-------|-------|----------|
+| 1 | Ladakh has no values for 2019 and 2020 | state_accidents | Kept as NaN (not reported), not filled with 0 |
+| 2 | Daman & Diu has value only for 2019 | state_accidents | Kept as NaN, noted in README |
+| 3 | Data is in wide format (one column per year) | all tables | Converted to long format |
+| 4 | Time-of-day table has "Unknown time" rows | time_of_day | Kept as period = Unknown, excluded from day/night comparison |
+| 5 | City names misspelled in source (Khozikode, Vadodra, Vizaq etc.) | city table | Standardised to correct spellings |

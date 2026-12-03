@@ -1,0 +1,52 @@
+# Road Accident Hotspot and Policy Recommendation (India)
+
+![Dashboard](docs/dashboard.png)
+
+## Question
+Which states and cities have the highest accident risk, at what times of day, and where should safety effort go first?
+
+## Data
+- Source: Ministry of Road Transport and Highways (MoRTH), "Road Accidents in India 2023" report
+- Tables used: state-wise accidents and deaths (2019-2023), million-plus cities (2022-2023), accidents by time of day (2019-2023)
+- Limitation: data is aggregated by state and city, not by GPS location, so "hotspot" here means a state or city, not a road stretch
+
+## Tools
+Python (pandas), PostgreSQL, SQL (CTEs, window functions), Power BI
+
+## Process
+1. Extracted the tables from the report PDF and cleaned them with pandas (wide to long format, standardised names, documented gaps)
+2. Loaded the clean data into PostgreSQL using a star schema (`dim_state`, `fact_state_year`, `fact_time_of_day`, `city_stats`)
+3. SQL analysis with RANK, LAG, CTEs and FILTER (see `sql/02_analysis.sql`)
+4. Built a Power BI dashboard with a shared Years dimension, so one year slicer controls the state and time-of-day views while the trend line still shows 2019-2023
+
+## Key findings (2023)
+- India recorded 480,583 accidents and 172,890 deaths
+- Highest deaths per 100 accidents (states with 1,000+ accidents): Bihar 80.6, Jharkhand 78.5, Punjab 77.0
+- Tamil Nadu had the most accidents (67,213); Uttar Pradesh had the most deaths (23,652)
+- 18:00-21:00 is the most dangerous slot, with 99,945 accidents (20.8% of the total)
+- About 42.6% of accidents with a known time happen between 6 pm and 6 am
+- Among million-plus cities, Ludhiana (79.8), Amritsar (74.8) and Asansol Durgapur (70.6) have the highest deaths per 100 accidents
+
+## Recommendations
+1. Prioritise Bihar, Jharkhand and Punjab for crash-severity measures: they have the highest deaths per accident.
+2. Focus enforcement and street lighting on the 6 pm to 9 pm window, the single most dangerous slot.
+3. Study Ludhiana, Amritsar and Asansol Durgapur separately: very high fatality rates point to road design or trauma-care gaps.
+4. Track Kerala and Karnataka, which saw the largest accident increases in 2023.
+
+## Caveats
+- Deaths per 100 accidents can look inflated where minor accidents go unreported.
+- Small samples (for example Amritsar, 147 accidents in 2023) make rates less stable.
+- Ladakh has no data for 2019-2020; Daman & Diu has data for 2019 only.
+- The 1,000-accident filter on the state chart removes small states, whose rates swing with a few accidents.
+
+## Project structure
+```
+data/clean/       cleaned CSV files
+notebooks/        data exploration and cleaning
+sql/              schema and analysis queries
+powerbi/          dashboard (.pbix)
+docs/             dashboard screenshot and data issues log
+```
+
+## Data issues
+See [docs/data_issues_log.md](docs/data_issues_log.md)
