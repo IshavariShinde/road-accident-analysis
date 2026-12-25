@@ -15,9 +15,6 @@ To publish it with GitHub Pages: Settings > Pages > Deploy from a branch > `main
 
 After changing a file in `data/clean/`, run `python scripts/build_dashboard_data.py` to refresh the dashboard.
 
-### Power BI version
-![Power BI dashboard](docs/dashboard.png)
-
 ## Question
 Which states and cities have the highest accident risk, at what times of day, and where should safety effort go first?
 
@@ -65,7 +62,7 @@ data/clean/       cleaned CSV files
 notebooks/        data exploration and cleaning
 sql/              schema and analysis queries
 powerbi/          dashboard (.pbix)
-docs/             dashboard screenshots and data issues log
+docs/             dashboard screenshot and data issues log
 ```
 
 ## Data issues
