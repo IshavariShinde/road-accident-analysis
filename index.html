@@ -4,115 +4,96 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Road accidents in India</title>
-<meta name="description" content="Interactive dashboard of road accidents and deaths in India, 2019 to 2023, by state, city and time of day.">
+<meta name="description" content="Interactive 3D dashboard of road accidents and deaths in India, 2019 to 2023, by state, city and time of day.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="dashboard/style.css">
 </head>
 <body>
-
-<header class="hero">
-  <div class="wrap">
-    <div class="bar">
-      <p class="name">Road accidents in India</p>
-      <button id="theme" class="plain" type="button">Dark mode</button>
-    </div>
-    <h1 id="headline">Road accidents in India, 2019 to 2023</h1>
-    <div class="controls">
-      <div class="seg" id="years" role="group" aria-label="Year"></div>
-      <button id="play" class="solid" type="button">Play 2019 to 2023</button>
-    </div>
-    <div class="stones" id="stones"></div>
+<header>
+  <div>
+    <h1>Road accidents in India</h1>
+    <p id="sub">2019 to 2023</p>
   </div>
-  <div class="road" aria-hidden="true"></div>
+  <div class="controls">
+    <select id="place" aria-label="State or union territory"></select>
+    <div class="seg" id="years" role="group" aria-label="Year"></div>
+    <button id="play" type="button">Play years</button>
+  </div>
 </header>
+<div class="road" aria-hidden="true"></div>
 
 <main>
-  <section class="wrap" aria-labelledby="h-map">
+  <section class="kpis" id="kpis" aria-label="Key figures"></section>
+
+  <section class="map">
     <div class="head">
-      <div>
-        <h2 id="h-map">Where it happens</h2>
-        <p>Each tile is a state or union territory, placed roughly where it sits on the map. Select one to see its record.</p>
+      <div><h2 id="map-title">Deaths per 100 accidents by state</h2><p id="map-help"></p></div>
+      <div class="controls">
+        <div class="seg" id="metrics" role="group" aria-label="Measure"></div>
+        <div class="seg" id="views" role="group" aria-label="Map view"><button type="button" data-v="3d">3D</button><button type="button" data-v="flat">Flat</button></div>
       </div>
-      <div class="seg" id="metrics" role="group" aria-label="Colour the map by"></div>
     </div>
-    <div class="split">
-      <div>
-        <div class="tiles" id="tiles"></div>
-        <div class="key" id="key"></div>
-      </div>
-      <aside class="panel" id="panel" aria-live="polite"></aside>
-    </div>
+    <div class="chart" id="map" role="img" aria-label="Map of India by state"></div>
+    <div class="key" id="key"></div>
   </section>
 
-  <section class="band" aria-labelledby="h-time">
-    <div class="wrap">
-      <h2 id="h-time"></h2>
-      <p id="time-note"></p>
-      <div class="clock" id="clock"></div>
-    </div>
+  <section class="card trend">
+    <h2 id="trend-title">Five-year trend</h2>
+    <div class="chart" id="trend" role="img" aria-label="Accidents and deaths by year"></div>
   </section>
 
-  <section class="wrap" aria-labelledby="h-rank">
+  <section class="card clock">
+    <h2>The 24-hour danger clock</h2>
+    <p id="clock-note"></p>
+    <div class="chart" id="clock" role="img" aria-label="Accidents by time of day"></div>
+  </section>
+
+  <section class="card race">
+    <h2 id="race-title">Top 10 states</h2>
+    <p>Press Play years to watch the order change.</p>
+    <div class="chart" id="race" role="img" aria-label="Top ten states ranked"></div>
+  </section>
+
+  <section class="card tree">
+    <h2>Busy states and deadly states are not the same</h2>
+    <p>Block size shows accidents. Lighter color shows more deaths per 100 accidents.</p>
+    <div class="chart" id="tree" role="img" aria-label="States by accidents and death rate"></div>
+  </section>
+
+  <section class="card cities">
     <div class="head">
-      <div>
-        <h2 id="h-rank">Compare the states</h2>
-        <p>Select a column heading to sort. Select a state to open its record on the map.</p>
-      </div>
-      <input id="find-state" type="search" placeholder="Search states" aria-label="Search states">
+      <div><h2>Fewer accidents, but far deadlier</h2><p id="city-note"></p></div>
+      <input id="find" type="search" list="city-list" placeholder="Find a city" aria-label="Find a city"><datalist id="city-list"></datalist>
     </div>
-    <label class="check"><input id="big" type="checkbox" checked> Only states with 1,000 or more accidents, since rates swing widely below that</label>
-    <table>
-      <thead><tr id="cols"></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-    <button id="more" class="line" type="button"></button>
+    <div class="chart" id="cities" role="img" aria-label="Cities by accidents and death rate"></div>
   </section>
 
-  <section class="wrap" aria-labelledby="h-city">
-    <div class="head">
-      <div>
-        <h2 id="h-city">Cities with the most accidents are rarely the deadliest</h2>
-        <p id="city-note"></p>
-      </div>
-      <input id="find-city" type="search" placeholder="Search 50 cities" aria-label="Search cities">
-    </div>
-    <div class="split">
-      <div class="plot"><svg id="scatter" role="img" aria-label="Accidents against deaths per 100 accidents, one dot per city"></svg></div>
-      <div>
-        <h3 id="h-top"></h3>
-        <div id="top"></div>
-      </div>
-    </div>
+  <section class="acts">
+    <h2>Where to act first</h2>
+    <p>Based on the 2023 figures.</p>
+    <h3>Bihar, Jharkhand and Punjab</h3><p>Reduce crash severity. Each has about 77 or more deaths per 100 accidents.</p>
+    <h3>6 pm to 9 pm</h3><p>Focus enforcement and street lighting. This slot has 20.8% of all accidents.</p>
+    <h3>Ludhiana, Amritsar and Asansol Durgapur</h3><p>Study road design and trauma care. Each has more than 70 deaths per 100 accidents.</p>
+    <h3>Kerala and Karnataka</h3><p>Track the rise: 4,181 and 3,678 more accidents than in 2022.</p>
   </section>
 
-  <section class="advice" aria-labelledby="h-act">
-    <div class="wrap">
-      <h2 id="h-act">Where safety effort should go first</h2>
-      <p>Based on the 2023 figures.</p>
-      <div class="acts">
-        <div><h3>Bihar, Jharkhand and Punjab</h3><p>Prioritise crash severity. These states have the most deaths per 100 accidents: 80.6, 78.5 and 77.0.</p></div>
-        <div><h3>6 pm to 9 pm</h3><p>Focus enforcement and street lighting here. One slot holds 20.8% of all accidents.</p></div>
-        <div><h3>Ludhiana, Amritsar and Asansol Durgapur</h3><p>Study them separately. Rates above 70 may point to road design or trauma care gaps.</p></div>
-        <div><h3>Kerala and Karnataka</h3><p>Track them closely. They had the largest increases: 4,181 and 3,678 more accidents than in 2022.</p></div>
-      </div>
-    </div>
-  </section>
+  <details class="card table">
+    <summary>See all the state figures in a table</summary>
+    <table><thead><tr id="cols"></tr></thead><tbody id="rows"></tbody></table>
+  </details>
 </main>
 
-<footer class="wrap">
-  <h2>Reading these figures</h2>
-  <ul>
-    <li>Source: Ministry of Road Transport and Highways, Road Accidents in India 2023.</li>
-    <li>Deaths per 100 accidents can look high where minor accidents go unreported.</li>
-    <li>Ladakh has no figures for 2019 and 2020. Daman &amp; Diu has figures for 2019 only.</li>
-    <li>Figures are totals for a state or city, so they cannot show which stretch of road is dangerous.</li>
-  </ul>
-  <p><a href="https://github.com/IshavariShinde/road-accident-analysis">Data, SQL and notebook on GitHub</a></p>
+<footer>
+  <p>Source: Ministry of Road Transport and Highways, Road Accidents in India 2023. Rates can look high where minor accidents go unreported. Ladakh has no figures for 2019 and 2020. Daman &amp; Diu has figures for 2019 only, and is combined here with Dadra &amp; Nagar Haveli.</p>
+  <p>Map boundaries are approximate. Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, through vardhan-maps. <a href="https://github.com/IshavariShinde/road-accident-analysis">Data, SQL and notebook on GitHub</a></p>
 </footer>
+<noscript>This dashboard needs JavaScript to draw its charts.</noscript>
 
-<div id="tip" role="status" hidden></div>
 <script src="dashboard/data.js"></script>
+<script src="dashboard/india-map.js"></script>
+<script src="dashboard/vendor/echarts.min.js"></script>
+<script src="dashboard/vendor/echarts-gl.min.js"></script>
 <script src="dashboard/app.js"></script>
 </body>
 </html>

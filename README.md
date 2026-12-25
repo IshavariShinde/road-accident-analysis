@@ -5,11 +5,11 @@
 ## Interactive dashboard
 Open `index.html` in a browser. There is nothing to install.
 
-- Choose a year, or play 2019 to 2023
-- Select a state on the tile map to see its five-year record
-- Sort and search the state table, and search 50 cities
-- Hover over or tap a chart for exact figures
-- Switch between light and dark mode
+- Turn a 3D map of India, or switch to a flat map with 50 cities
+- Click a state on a chart to see its own figures and five-year trend
+- Press Play years to watch the top 10 states change places
+- See the most dangerous hours on a 24-hour clock
+- Compare states by accidents and death rate, and find any of 50 cities
 
 To publish it with GitHub Pages: Settings > Pages > Deploy from a branch > `main` > `/ (root)` > Save.
 
@@ -27,7 +27,7 @@ Which states and cities have the highest accident risk, at what times of day, an
 - Limitation: data is aggregated by state and city, not by GPS location, so "hotspot" here means a state or city, not a road stretch
 
 ## Tools
-Python (pandas), PostgreSQL, SQL (CTEs, window functions), Power BI, HTML, CSS and JavaScript
+Python (pandas), PostgreSQL, SQL (CTEs, window functions), Power BI, HTML, CSS, JavaScript (Apache ECharts)
 
 ## Process
 1. Extracted the tables from the report PDF and cleaned them with pandas (wide to long format, standardised names, documented gaps)
@@ -70,3 +70,7 @@ docs/             dashboard screenshots and data issues log
 
 ## Data issues
 See [docs/data_issues_log.md](docs/data_issues_log.md)
+
+## Credits
+- Charts: [Apache ECharts](https://echarts.apache.org) and ECharts GL
+- Map data: © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, through [vardhan-maps](https://www.npmjs.com/package/vardhan-maps). Boundaries are approximate.
