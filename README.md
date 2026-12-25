@@ -1,6 +1,22 @@
 # Road Accident Hotspot and Policy Recommendation (India)
 
-![Dashboard](docs/dashboard.png)
+![Interactive web dashboard](docs/web_dashboard.png)
+
+## Interactive dashboard
+Open `index.html` in a browser. There is nothing to install.
+
+- Choose a year, or play 2019 to 2023
+- Select a state on the tile map to see its five-year record
+- Sort and search the state table, and search 50 cities
+- Hover over or tap a chart for exact figures
+- Switch between light and dark mode
+
+To publish it with GitHub Pages: Settings > Pages > Deploy from a branch > `main` > `/ (root)` > Save.
+
+After changing a file in `data/clean/`, run `python scripts/build_dashboard_data.py` to refresh the dashboard.
+
+### Power BI version
+![Power BI dashboard](docs/dashboard.png)
 
 ## Question
 Which states and cities have the highest accident risk, at what times of day, and where should safety effort go first?
@@ -11,13 +27,14 @@ Which states and cities have the highest accident risk, at what times of day, an
 - Limitation: data is aggregated by state and city, not by GPS location, so "hotspot" here means a state or city, not a road stretch
 
 ## Tools
-Python (pandas), PostgreSQL, SQL (CTEs, window functions), Power BI
+Python (pandas), PostgreSQL, SQL (CTEs, window functions), Power BI, HTML, CSS and JavaScript
 
 ## Process
 1. Extracted the tables from the report PDF and cleaned them with pandas (wide to long format, standardised names, documented gaps)
 2. Loaded the clean data into PostgreSQL using a star schema (`dim_state`, `fact_state_year`, `fact_time_of_day`, `city_stats`)
 3. SQL analysis with RANK, LAG, CTEs and FILTER (see `sql/02_analysis.sql`)
 4. Built a Power BI dashboard with a shared Years dimension, so one year slicer controls the state and time-of-day views while the trend line still shows 2019-2023
+5. Built an interactive web dashboard from the same clean data
 
 ## Key findings (2023)
 - India recorded 480,583 accidents and 172,890 deaths
@@ -41,11 +58,14 @@ Python (pandas), PostgreSQL, SQL (CTEs, window functions), Power BI
 
 ## Project structure
 ```
+index.html        interactive web dashboard
+dashboard/        its styles, code and data
+scripts/          builds the dashboard data from the CSV files
 data/clean/       cleaned CSV files
 notebooks/        data exploration and cleaning
 sql/              schema and analysis queries
 powerbi/          dashboard (.pbix)
-docs/             dashboard screenshot and data issues log
+docs/             dashboard screenshots and data issues log
 ```
 
 ## Data issues
